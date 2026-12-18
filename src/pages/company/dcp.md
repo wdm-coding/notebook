@@ -18,9 +18,13 @@ https://dodo.dtsphere.com/web/user/manager
 7. 功能节点门户：
 + https://gansu-ndi.com/  
 
-8. 甘肃环境上包地址：
+8. 甘肃环境生产上包地址：
 + https://118.183.58.131:8000/webappv2/index.html#/repository/compose
 + /data/global-compose/appsupport-V1.0.0.23092401-image.tar.gz  
++ cbbadmin Ysadmin@123
+
+9.  甘肃环境测试上包地址：
++ https://172.23.129.56:8000/webappv2/index.html#/admin/app-detail
 + cbbadmin Ysadmin@123
 
 9. 甘肃省应用市场平台 
