@@ -1,4 +1,4 @@
-interface infoDataItem {
+export interface infoDataItem {
   title: string
   key: string
   desc?: string

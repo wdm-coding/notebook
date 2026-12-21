@@ -1,30 +1,10 @@
 <script setup lang="ts">
-	import { ref } from "vue"
-	import { infoData } from "./config"
-	import InfoCard from "./InfoCard.vue"
+	import { NGrid, NGridItem } from "naive-ui"
+	import { infoData } from "./config.ts"
+	import InfoCard from "../InfoCard/index.vue"
 	defineOptions({
 		name: "InfoCopy",
 	})
-	const showPwdMap = ref<Record<string, boolean>>({})
-	const pwdKey = (ci: number, index: number) => `${ci}-${index}`
-	const togglePwd = (key: string) => {
-		showPwdMap.value[key] = !showPwdMap.value[key]
-	}
-	const copyText = async (value: string) => {
-		try {
-			await navigator.clipboard.writeText(value)
-		} catch {
-			// 非安全上下文（如局域网 http）回退到 execCommand
-			const textarea = document.createElement("textarea")
-			textarea.value = value
-			textarea.style.position = "fixed"
-			textarea.style.opacity = "0"
-			document.body.appendChild(textarea)
-			textarea.select()
-			document.execCommand("copy")
-			document.body.removeChild(textarea)
-		}
-	}
 </script>
 
 <template>
