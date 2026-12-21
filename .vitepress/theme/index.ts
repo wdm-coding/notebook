@@ -1,8 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
-import { useRoute, EnhanceAppContext, Theme } from 'vitepress'
+import { useRoute, useData, EnhanceAppContext, Theme } from 'vitepress'
 import { defineComponent, h, inject } from 'vue'
 import { setup } from '@css-render/vue3-ssr'
-import { NConfigProvider } from 'naive-ui'
+import { NConfigProvider,darkTheme } from 'naive-ui'
 import Layout from '@/components/Layout/index.vue'
 import installRouter from '@/router'
 import './custom.scss'
@@ -28,17 +28,20 @@ const VitepressPath = defineComponent({
   }
 })
 const NaiveUIProvider = defineComponent({
-  render() {
-    return h(
-      NConfigProvider,
-      { abstract: true, inlineThemeDisabled: true },
-      {
-        default: () => [
-          h(Layout, null, { default: this.$slots.default?.() }),
-          import.meta.env.SSR ? [h(CssRenderStyle), h(VitepressPath)] : null
-        ]
-      }
-    )
+  setup(_props, { slots }) {
+    // 跟随 VitePress 主题状态：appearance 配置初始化，头部切换实时联动；null 即 naive-ui 浅色主题
+    const { isDark } = useData()
+    return () =>
+      h(
+        NConfigProvider,
+        { abstract: true, inlineThemeDisabled: true, theme: isDark.value ? darkTheme : null },
+        {
+          default: () => [
+            h(Layout, null, { default: slots.default?.() }),
+            import.meta.env.SSR ? [h(CssRenderStyle), h(VitepressPath)] : null
+          ]
+        }
+      )
   }
 })
 export default {

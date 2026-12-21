@@ -3,7 +3,7 @@
   const { Layout } = DefaultTheme
   defineOptions({
     name: 'NotebookLayout'
-   })
+  })
 </script>
 
 

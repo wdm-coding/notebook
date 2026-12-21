@@ -8,7 +8,6 @@ const installRouter = (router: Router) => {
     if (path!=='/'&&path.endsWith('/')) {
       path = path.slice(0, -1);
     }
-    console.log('path',path)
     if(whiteList.includes(path)){
       return true
     }else{
