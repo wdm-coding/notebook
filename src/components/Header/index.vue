@@ -16,8 +16,8 @@
   <div class='header_wrap' :class="{'header_wrap_dark': isDark}">
     <div class='header_nav'>
       <div @click='jumpHandle("/notebook/")'>首页</div>
+      <div @click='jumpHandle("/notebook/navPage/DataElements")'>数据要素</div>
       <div @click='jumpHandle("/notebook/company/cs")'>城市大数据</div>
-      <div @click='jumpHandle("/notebook/company/dcp")'>区域功能节点</div>
       <div @click='jumpHandle("/notebook/workHour")'>工作任务</div>
       <div @click='jumpHandle("/notebook/git/")'>Git</div>
     </div>
