@@ -11,6 +11,8 @@ export default async () => {
     base: '/notebook/',
     cleanUrls: true,
     srcDir: './src',
+    // 显式声明无附加配置，避免 VitePress 扫描 srcDir 下组件的 config.ts 误当附加配置加载报错
+    additionalConfig: {},
     outDir: './dist',
     appearance: 'dark',
     rewrites: {
