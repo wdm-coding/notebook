@@ -1,0 +1,13 @@
+#!/bin/sh
+# post-commit 钩子：代码提交后自动重建并部署 notebook
+# 启用方式（仓库内执行一次）：git config core.hooksPath scripts
+# 钩子工作目录为仓库根目录，compose 文件位于兄弟目录 deploy
+echo '[post-commit] 开始重建部署 notebook...'
+docker compose -f ../deploy/docker-compose.yml up -d --build
+status=$?
+if [ $status -eq 0 ]; then
+  echo '[post-commit] 部署完成: http://127.0.0.1:8000/notebook/'
+else
+  echo '[post-commit] 部署失败，请检查上方构建日志' >&2
+fi
+exit $status
