@@ -140,7 +140,7 @@ export const infoData: infoDataItem[] = [
     loginInfo: [
       {
         account:'cbbadmin',
-        password:'Ysadmin'
+        password:'Ysadmin@123'
       }
     ]
   },
@@ -152,7 +152,7 @@ export const infoData: infoDataItem[] = [
     loginInfo: [
       {
         account:'cbbadmin',
-        password:'Ysadmin'
+        password:'Ysadmin@123'
       }
     ]
   },
