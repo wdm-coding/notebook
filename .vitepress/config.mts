@@ -26,6 +26,7 @@ export default async () => {
       sidebar: {
         '/navPage/': [
           { text: '数据要素', link: '/navPage/DataElements' },
+          { text: '公司数据', link: '/navPage/CompanyData' },
         ],
         '/company/': [
           {

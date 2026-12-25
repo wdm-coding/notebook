@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { jumpLink } from "@/utils/getUrl"
 	import { useRouter, useData,useRoute } from "vitepress"
-	import { NMenu } from "naive-ui"
+	import { NMenu,NButton } from "naive-ui"
 	import { ref } from "vue"
 	const route = useRoute()
 	console.log("route.path",route.path)
@@ -18,12 +18,12 @@
 			key: "/notebook/navPage/DataElements",
 		},
 		{
-			label: "工作任务",
-			key: "/notebook/workHour/",
+			label: "公司数据",
+			key: "/notebook/navPage/CompanyData",
 		},
 		{
-			label: "城市大数据",
-			key: "/notebook/company/cs",
+			label: "工作台账",
+			key: "/notebook/workHour/",
 		},
 		{
 			label: "Git",
@@ -31,7 +31,7 @@
 		},
 	]
 	const jumpHandle = (path: string) => {
-		console.log("jumpHandle.path",path)
+		console.log("path",path)
 		activeKey.value = path
 		router.go(path)
 	}
@@ -44,8 +44,7 @@
 	<div class="header_wrap" :class="{ header_wrap_dark: isDark }">
 		<n-menu :options="menuOptions" v-model:value="activeKey" mode="horizontal" :on-update:value="jumpHandle" />
 		<div class="right_action">
-			<div class="theme_switch" @click="isDark = !isDark">切换</div>
-			<div class="back_btn" @click="jumpLink('/')">返回</div>
+			<n-button text @click="isDark = !isDark">切换主题</n-button>
 		</div>
 	</div>
 </template>
@@ -77,6 +76,7 @@
 			.back_btn,
 			.theme_switch {
 				cursor: pointer;
+				flex-shrink: 0;
 			}
 		}
 	}
