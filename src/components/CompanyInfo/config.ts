@@ -13,6 +13,20 @@ export interface DataItem {
 }
 export const infoData: DataItem[] = [
   {
+    title:'GitLab',
+    logo:new URL('@/assets/logo/github.svg', import.meta.url).href,
+    desc: 'GitLab代码管理系统',
+    key: 'GitLab',
+    url:'http://125.74.159.115:8778/dashboard/groups',
+    infoList: [
+      {
+        label:'账号信息',
+        account:'weideming',
+        password:'P4@xM9!cV7#qA2'
+      }
+    ]
+  },
+  {
     logo:new URL('@/assets/logo/zadig.svg', import.meta.url).href,
     desc: '打包部署平台',
     key: 'zadig',
@@ -38,5 +52,12 @@ export const infoData: DataItem[] = [
         password:'zP8[bU0^kP0{'
       }
     ]
+  },
+  {
+    title: '蓝湖',
+    logo:new URL('@/assets/logo/lanhu.svg', import.meta.url).href,
+    key: 'lanhu',
+    desc: '蓝湖UI管理系统',
+    url:'https://lanhuapp.com/dashboard/#/item'
   }
 ]
