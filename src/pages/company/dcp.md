@@ -56,3 +56,18 @@ https://dodo.dtsphere.com/web/user/manager
 + 前端部署后管-进入 /usr/app/nginx/dist/admin
 + 替换原来的 html assets ,然后执行 ./build_nginx_push.sh
 :::
+
+## 代码交接
+::: tip 前端参与代码应有清单 (node:18.20.8)
+    项目名称               项目文件名称                  甘肃分支
+  + 统一登录平台         ucbb-third-webapp           gansu-web-dev-third
+  + 登记平台用户端       register-web                gansu-main
+  + 登记平台管理端       management-web              gansu-main  
+  + 功能节点门户         functionnode-ui-portal      gansu-main-prod
+  + 功能节点后管         functionnode-ui             gansu-main-prod 
+  + 授权运营门户+后管   dvp-dao-ui-devportal          gansu-main
+  + 数据产品开发       dev-dao-ui-dev                 gansu-main
+  
+  + dtd前端依赖包     npm install dtd --save
+:::
+
